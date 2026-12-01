@@ -38,7 +38,6 @@ input{width:100%;padding:13px;border-radius:20px;border:2px solid #ffe27a;outlin
 </head>
 <body>
 
-<!-- MUSIK ASLI - KOIIRO.MP3 -->
 <audio id="musikAsli" loop preload="auto">
   <source src="Koiiro.mp3" type="audio/mpeg">
   <source src="https://raw.githubusercontent.com/sofiagustinatkj/zakiy/main/Koiiro.mp3" type="audio/mpeg">
@@ -50,7 +49,6 @@ input{width:100%;padding:13px;border-radius:20px;border:2px solid #ffe27a;outlin
   <button onclick="toggleMusik()" id="musikBtn" style="background:#ffd93d">⏸️ Pause</button>
 </div>
 
-<!-- 0. PASSWORD -->
 <div class="card" id="lock">
   <div class="big">🐱🔒</div>
   <h1>Khusus Zakiy</h1>
@@ -61,7 +59,6 @@ input{width:100%;padding:13px;border-radius:20px;border:2px solid #ffe27a;outlin
   <p style="font-size:11px;color:#aaa">hint: nama kamu, huruf kecil • nyalain suara HP ya!</p>
 </div>
 
-<!-- 1. COVER -->
 <div class="card hidden" id="page1">
   <div class="big">🙏🐰</div>
   <h1>Maaf Ya Zakiy...</h1>
@@ -72,7 +69,6 @@ input{width:100%;padding:13px;border-radius:20px;border:2px solid #ffe27a;outlin
   <button class="btn unugu" onclick="toggleMusik()">🎶 Musik: On / Off</button>
 </div>
 
-<!-- 2. ALASAN -->
 <div class="card hidden" id="page2">
   <div class="bar"><div style="width:33%"></div></div>
   <div class="big">😭📝</div>
@@ -84,7 +80,6 @@ input{width:100%;padding:13px;border-radius:20px;border:2px solid #ffe27a;outlin
   <button class="btn kuning" onclick="next('game1')">Oke, Main Game Dulu 🎮</button>
 </div>
 
-<!-- 3. GAME 1 -->
 <div class="card hidden" id="game1">
   <div class="big">🎮⭐</div>
   <h2>Game 1: Tangkap Bintangnya!</h2>
@@ -94,7 +89,6 @@ input{width:100%;padding:13px;border-radius:20px;border:2px solid #ffe27a;outlin
   <p id="gamePesan"></p>
 </div>
 
-<!-- 4. GAME 2 -->
 <div class="card hidden" id="game2">
   <div class="big">🤔🍜</div>
   <h2>Game 2: Tebak-Tebakan!</h2>
@@ -109,7 +103,6 @@ input{width:100%;padding:13px;border-radius:20px;border:2px solid #ffe27a;outlin
   </div>
 </div>
 
-<!-- 5. GAME 3 -->
 <div class="card hidden" id="game3">
   <div class="big">😤🐱</div>
   <h2>Game Terakhir!</h2>
@@ -121,7 +114,6 @@ input{width:100%;padding:13px;border-radius:20px;border:2px solid #ffe27a;outlin
   <p id="teksKabur" style="color:#e88a9a;font-weight:bold;margin-top:10px"></p>
 </div>
 
-<!-- 6. AKHIR -->
 <div class="card hidden" id="pageAkhir">
   <div class="big">🎉🐰</div>
   <h1>YEEY! Dimaafin!</h1>
@@ -135,7 +127,6 @@ input{width:100%;padding:13px;border-radius:20px;border:2px solid #ffe27a;outlin
 <script>
 let musikOn = false;
 let audio = document.getElementById('musikAsli');
-
 function cek(){
   let v = document.getElementById('pw').value.toLowerCase().replace(/\s/g, "");
   if(v === "zakiy"){
@@ -148,20 +139,18 @@ function cek(){
     document.getElementById('pw').value = "";
   }
 }
-document.getElementById('pw').addEventListener('keypress', e=>{ if(e.key==='Enter') cek(); });
+document.getElementById('pw').addEventListener('keypress', function(e){ if(e.key==='Enter') cek(); });
 function next(id){
-  document.querySelectorAll('.card').forEach(c=>c.classList.add('hidden'));
+  document.querySelectorAll('.card').forEach(function(c){c.classList.add('hidden')});
   document.getElementById(id).classList.remove('hidden');
   hujan();
 }
-
 function startMusik(){
   musikOn = true;
   document.getElementById('musikBtn').innerText = "⏸️ Pause";
   document.getElementById('eq').classList.remove('off');
-  audio.play().catch(()=>{
+  audio.play().catch(function(){
     document.getElementById('musikBtn').innerText = "▶️ Putar Musik";
-    alert("Klik tombol Putar Musik ya, biar lagunya bunyi 🎶");
   });
 }
 function stopMusik(){
@@ -170,44 +159,43 @@ function stopMusik(){
   document.getElementById('musikBtn').innerText = "▶️ Play";
   document.getElementById('eq').classList.add('off');
 }
-function toggleMusik(){ musikOn ? stopMusik() : startMusik(); }
-
+function toggleMusik(){ if(musikOn){ stopMusik(); } else { startMusik(); } }
 let skor=0;
 function mulaiGame(){
   skor=0; document.getElementById('skor').innerText=skor;
   document.getElementById('gamePesan').innerText="";
   document.getElementById('gameArea').innerHTML="";
-  const emojis=['⭐','🌟','🍜','🐱','😸'];
+  var emojis=['⭐','🌟','🍜','🐱','😸'];
   for(let i=0;i<5;i++){
-    setTimeout(()=>{
+    setTimeout(function(){
       let b=document.createElement('button');
       b.className='itemBtn'; b.innerText=emojis[i];
       b.style.left=Math.random()*80+'%'; b.style.top=Math.random()*65+'%';
-      b.onclick=()=>{ skor++; document.getElementById('skor').innerText=skor; b.remove();
-        if(skor>=5){ document.getElementById('gamePesan').innerText="Yeay! Dimaafin! 🎉"; setTimeout(()=>next('game2'),1000); } };
+      b.onclick=function(){ skor++; document.getElementById('skor').innerText=skor; b.remove();
+        if(skor>=5){ document.getElementById('gamePesan').innerText="Yeay! Dimaafin! 🎉"; setTimeout(function(){next('game2')},1000); } };
       document.getElementById('gameArea').appendChild(b);
     }, i*500);
   }
 }
 function salah(el){ el.style.background="#ddd"; document.getElementById('tebakPesan').innerText="Hmm bukan itu, coba lagi 😅"; }
-function benar(){ document.getElementById('tebakPesan').innerText="NAHH INI BARU BENER! Mie ayam mana? 😤🍜"; setTimeout(()=>next('game3'),1300); }
+function benar(){ document.getElementById('tebakPesan').innerText="NAHH INI BARU BENER! Mie ayam mana? 😤🍜"; setTimeout(function(){next('game3')},1300); }
 let ke=0;
 function kabur(){
   let b=document.getElementById('noBtn'); ke++;
-  b.style.transform=translate(${Math.random()*60-30}px, ${Math.random()*30-15}px);
+  b.style.transform = "translate(" + (Math.random()*60-30) + "px, " + (Math.random()*30-15) + "px)";
   document.getElementById('teksKabur').innerText=["Eh ga kena! 😜","Tombolnya lari!","Yaudah maafin aja lah 😌"][Math.min(ke-1,2)];
   if(ke>3) baikan();
 }
 function baikan(){ next('pageAkhir'); }
 function hujan(){
-  const e=['⭐','🐱','🎉','✨','🍜'];
+  var e=['⭐','🐱','🎉','✨','🍜'];
   for(let i=0;i<15;i++){
     let s=document.createElement('div');
-    s.style.cssText=position:fixed;top:-20px;left:${Math.random()*100}vw;font-size:${18+Math.random()*15}px;z-index:99;pointer-events:none;
+    s.style.cssText = "position:fixed;top:-20px;left:" + (Math.random()*100) + "vw;font-size:" + (18+Math.random()*15) + "px;z-index:99;pointer-events:none";
     s.innerText=e[Math.floor(Math.random()*e.length)];
     s.style.transition="transform 3s linear"; document.body.appendChild(s);
-    setTimeout(()=>{ s.style.transform=translateY(110vh) rotate(360deg); },50);
-    setTimeout(()=>s.remove(),3500);
+    setTimeout(function(){ s.style.transform="translateY(110vh) rotate(360deg)"; },50);
+    setTimeout(function(){s.remove()},3500);
   }
 }
 </script>
