@@ -12,10 +12,8 @@ body{background:#fff3d6;min-height:100vh;display:flex;align-items:center;justify
 h1{color:#5a4a00;font-size:22px;margin:8px 0}
 h2{color:#5a4a00;font-size:18px;margin:8px 0}
 p{color:#666;font-size:14px;line-height:1.7}
-input{width:100%;padding:13px;border-radius:20px;border:2px solid #ffe27a;outline:none;text-align:center;font-size:16px;background:#fffbe6;margin-top:12px}
 .btn{width:100%;padding:13px;border:none;border-radius:20px;font-size:15px;font-weight:bold;cursor:pointer;margin-top:10px}
 .kuning{background:#ffd93d;color:#5a4a00;box-shadow:0 5px 0 #e6b800}
-.pink{background:#ffb6c1;color:#5a2a2a;box-shadow:0 5px 0 #e88a9a}
 .unugu{background:#c9b6ff;color:#3a2a6a;box-shadow:0 5px 0 #a78bfa}
 .hidden{display:none}
 .badge{display:inline-block;background:#fff3d6;color:#8a7000;padding:6px 12px;border-radius:20px;font-size:12px}
@@ -29,34 +27,27 @@ input{width:100%;padding:13px;border-radius:20px;border:2px solid #ffe27a;outlin
 #noBtn{transition:.3s}
 .musik-bar{position:fixed;bottom:12px;left:50%;transform:translateX(-50%);background:white;padding:8px 12px;border-radius:30px;box-shadow:0 5px 15px rgba(0,0,0,.15);display:flex;gap:8px;align-items:center;z-index:100;font-size:13px;white-space:nowrap}
 .musik-bar button{border:none;padding:7px 12px;border-radius:20px;cursor:pointer;font-weight:bold}
-.eq{display:inline-flex;gap:2px;align-items:end;height:14px}
-.eq span{width:3px;background:#e6b800;border-radius:2px;animation:eq 0.6s infinite alternate}
-.eq span:nth-child(2){animation-delay:.2s}.eq span:nth-child(3){animation-delay:.4s}
-@keyframes eq{from{height:4px}to{height:14px}}
-.eq.off span{animation:none;height:4px}
 </style>
 </head>
 <body>
 
-<audio id="musikAsli" loop preload="auto">
+<audio id="musikAsli" loop preload="auto" autoplay playsinline>
   <source src="Koiiro.mp3" type="audio/mpeg">
   <source src="https://raw.githubusercontent.com/sofiagustinatkj/zakiy/main/Koiiro.mp3" type="audio/mpeg">
 </audio>
 
-<div class="musik-bar hidden" id="musikBar">
-  <span class="eq" id="eq"><span></span><span></span><span></span></span>
-  <span>🎶 Koiiro:</span>
+<div class="musik-bar" id="musikBar">
+  <span>🎶 Koiiro</span>
   <button onclick="toggleMusik()" id="musikBtn" style="background:#ffd93d">⏸️ Pause</button>
 </div>
 
-<div class="card" id="lock">
-  <div class="big">🐱🔒</div>
+<!-- COVER - LANGSUNG BUKA, TANPA SANDI -->
+<div class="card" id="cover">
+  <div class="big">🐱💌</div>
   <h1>Khusus Zakiy</h1>
   <p>Ini bukan web bucin.<br>Ini web minta maaf + ada musiknya 🎶</p>
-  <input type="text" id="pw" placeholder="sandi: zakiy" autocomplete="off">
-  <button class="btn kuning" onclick="cek()">Buka 📩</button>
-  <p id="pesan" style="color:#e6b800;font-size:13px;min-height:18px;margin-top:8px"></p>
-  <p style="font-size:11px;color:#aaa">hint: nama kamu, huruf kecil • nyalain suara HP ya!</p>
+  <button class="btn kuning" id="btnBuka">Buka 📩 + Putar Musik 🎶</button>
+  <p style="font-size:11px;color:#aaa;margin-top:8px">nyalain suara HP ya!</p>
 </div>
 
 <div class="card hidden" id="page1">
@@ -66,7 +57,6 @@ input{width:100%;padding:13px;border-radius:20px;border:2px solid #ffe27a;outlin
   <p>Jadi gini...<br>Tadi aku becanda soal <b>"Siapa yah emang kita akrab"</b><br>Ternyata kelewatan. Kamu jadi ngerasa kayak kamu ganggu.</p>
   <p>Padahal engga sama sekali!<br>Kamu tuh temen ngobrol yang paling enak diajak ngobrol malem-malem.</p>
   <button class="btn kuning" onclick="next('page2')">Lanjut, Aku Dengerin →</button>
-  <button class="btn unugu" onclick="toggleMusik()">🎶 Musik: On / Off</button>
 </div>
 
 <div class="card hidden" id="page2">
@@ -125,63 +115,71 @@ input{width:100%;padding:13px;border-radius:20px;border:2px solid #ffe27a;outlin
 </div>
 
 <script>
-let musikOn = false;
-let audio = document.getElementById('musikAsli');
-function cek(){
-  let v = document.getElementById('pw').value.toLowerCase().replace(/\s/g, "");
-  if(v === "zakiy"){
-    document.getElementById('lock').classList.add('hidden');
-    document.getElementById('page1').classList.remove('hidden');
-    document.getElementById('musikBar').classList.remove('hidden');
-    hujan(); startMusik();
-  } else {
-    document.getElementById('pesan').innerText = "Salah! Ketik 'zakiy' ya";
-    document.getElementById('pw').value = "";
-  }
-}
-document.getElementById('pw').addEventListener('keypress', function(e){ if(e.key==='Enter') cek(); });
-function next(id){
-  document.querySelectorAll('.card').forEach(function(c){c.classList.add('hidden')});
-  document.getElementById(id).classList.remove('hidden');
-  hujan();
-}
+var audio = document.getElementById('musikAsli');
+var musikOn = false;
+
 function startMusik(){
   musikOn = true;
   document.getElementById('musikBtn').innerText = "⏸️ Pause";
-  document.getElementById('eq').classList.remove('off');
-  audio.play().catch(function(){
-    document.getElementById('musikBtn').innerText = "▶️ Putar Musik";
-  });
+  audio.play();
 }
 function stopMusik(){
   musikOn = false;
   audio.pause();
   document.getElementById('musikBtn').innerText = "▶️ Play";
-  document.getElementById('eq').classList.add('off');
 }
-function toggleMusik(){ if(musikOn){ stopMusik(); } else { startMusik(); } }
-let skor=0;
+function toggleMusik(){
+  if(musikOn){ stopMusik(); } else { startMusik(); }
+}
+
+// AUTOPLAY: coba langsung bunyi, kalau HP nge-block, bunyi pas klik dimana aja
+window.addEventListener('load', function(){
+  audio.play().then(function(){ musikOn=true; }).catch(function(){});
+});
+document.addEventListener('click', function(){
+  if(!musikOn){ startMusik(); }
+}, { once: true });
+
+// TOMBOL BUKA - TANPA SANDI
+document.getElementById('btnBuka').addEventListener('click', function(){
+  document.getElementById('cover').classList.add('hidden');
+  document.getElementById('page1').classList.remove('hidden');
+  startMusik();
+  hujan();
+});
+
+function next(id){
+  var cards = document.querySelectorAll('.card');
+  for(var i=0;i<cards.length;i++){ cards[i].classList.add('hidden'); }
+  document.getElementById(id).classList.remove('hidden');
+  hujan();
+  startMusik();
+}
+
+var skor=0;
 function mulaiGame(){
   skor=0; document.getElementById('skor').innerText=skor;
   document.getElementById('gamePesan').innerText="";
   document.getElementById('gameArea').innerHTML="";
   var emojis=['⭐','🌟','🍜','🐱','😸'];
-  for(let i=0;i<5;i++){
-    setTimeout(function(){
-      let b=document.createElement('button');
-      b.className='itemBtn'; b.innerText=emojis[i];
-      b.style.left=Math.random()*80+'%'; b.style.top=Math.random()*65+'%';
-      b.onclick=function(){ skor++; document.getElementById('skor').innerText=skor; b.remove();
-        if(skor>=5){ document.getElementById('gamePesan').innerText="Yeay! Dimaafin! 🎉"; setTimeout(function(){next('game2')},1000); } };
-      document.getElementById('gameArea').appendChild(b);
-    }, i*500);
+  for(var i=0;i<5;i++){
+    (function(i){
+      setTimeout(function(){
+        var b=document.createElement('button');
+        b.className='itemBtn'; b.innerText=emojis[i];
+        b.style.left=Math.random()*80+'%'; b.style.top=Math.random()*65+'%';
+        b.onclick=function(){ skor++; document.getElementById('skor').innerText=skor; b.remove();
+          if(skor>=5){ document.getElementById('gamePesan').innerText="Yeay! Dimaafin! 🎉"; setTimeout(function(){next('game2')},1000); } };
+        document.getElementById('gameArea').appendChild(b);
+      }, i*500);
+    })(i);
   }
 }
 function salah(el){ el.style.background="#ddd"; document.getElementById('tebakPesan').innerText="Hmm bukan itu, coba lagi 😅"; }
 function benar(){ document.getElementById('tebakPesan').innerText="NAHH INI BARU BENER! Mie ayam mana? 😤🍜"; setTimeout(function(){next('game3')},1300); }
-let ke=0;
+var ke=0;
 function kabur(){
-  let b=document.getElementById('noBtn'); ke++;
+  var b=document.getElementById('noBtn'); ke++;
   b.style.transform = "translate(" + (Math.random()*60-30) + "px, " + (Math.random()*30-15) + "px)";
   document.getElementById('teksKabur').innerText=["Eh ga kena! 😜","Tombolnya lari!","Yaudah maafin aja lah 😌"][Math.min(ke-1,2)];
   if(ke>3) baikan();
@@ -189,13 +187,15 @@ function kabur(){
 function baikan(){ next('pageAkhir'); }
 function hujan(){
   var e=['⭐','🐱','🎉','✨','🍜'];
-  for(let i=0;i<15;i++){
-    let s=document.createElement('div');
+  for(var i=0;i<15;i++){
+    var s=document.createElement('div');
     s.style.cssText = "position:fixed;top:-20px;left:" + (Math.random()*100) + "vw;font-size:" + (18+Math.random()*15) + "px;z-index:99;pointer-events:none";
     s.innerText=e[Math.floor(Math.random()*e.length)];
     s.style.transition="transform 3s linear"; document.body.appendChild(s);
-    setTimeout(function(){ s.style.transform="translateY(110vh) rotate(360deg)"; },50);
-    setTimeout(function(){s.remove()},3500);
+    (function(s){
+      setTimeout(function(){ s.style.transform="translateY(110vh) rotate(360deg)"; },50);
+      setTimeout(function(){s.remove()},3500);
+    })(s);
   }
 }
 </script>
