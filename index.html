@@ -12,6 +12,7 @@ body{background:#fff3d6;min-height:100vh;display:flex;align-items:center;justify
 h1{color:#5a4a00;font-size:22px;margin:8px 0}
 h2{color:#5a4a00;font-size:18px;margin:8px 0}
 p{color:#666;font-size:14px;line-height:1.7}
+input{width:100%;padding:13px;border-radius:20px;border:2px solid #ffe27a;outline:none;text-align:center;font-size:16px;background:#fffbe6;margin-top:12px}
 .btn{width:100%;padding:13px;border:none;border-radius:20px;font-size:15px;font-weight:bold;cursor:pointer;margin-top:10px}
 .kuning{background:#ffd93d;color:#5a4a00;box-shadow:0 5px 0 #e6b800}
 .unugu{background:#c9b6ff;color:#3a2a6a;box-shadow:0 5px 0 #a78bfa}
@@ -41,13 +42,15 @@ p{color:#666;font-size:14px;line-height:1.7}
   <button onclick="toggleMusik()" id="musikBtn" style="background:#ffd93d">⏸️ Pause</button>
 </div>
 
-<!-- COVER - LANGSUNG BUKA, TANPA SANDI -->
+<!-- LOCK - SANDI ZAKIY -->
 <div class="card" id="cover">
   <div class="big">🐱💌</div>
   <h1>Khusus Zakiy</h1>
   <p>Ini bukan web bucin.<br>Ini web minta maaf + ada musiknya 🎶</p>
+  <input type="text" id="pw" placeholder="masukin sandi..." autocomplete="off">
   <button class="btn kuning" id="btnBuka">Buka 📩 + Putar Musik 🎶</button>
-  <p style="font-size:11px;color:#aaa;margin-top:8px">nyalain suara HP ya!</p>
+  <p id="pesan" style="color:#e6b800;font-size:13px;min-height:18px;margin-top:8px"></p>
+  <p style="font-size:11px;color:#aaa">nyalain suara HP ya!</p>
 </div>
 
 <div class="card hidden" id="page1">
@@ -117,7 +120,6 @@ p{color:#666;font-size:14px;line-height:1.7}
 <script>
 var audio = document.getElementById('musikAsli');
 var musikOn = false;
-
 function startMusik(){
   musikOn = true;
   document.getElementById('musikBtn').innerText = "⏸️ Pause";
@@ -131,8 +133,6 @@ function stopMusik(){
 function toggleMusik(){
   if(musikOn){ stopMusik(); } else { startMusik(); }
 }
-
-// AUTOPLAY: coba langsung bunyi, kalau HP nge-block, bunyi pas klik dimana aja
 window.addEventListener('load', function(){
   audio.play().then(function(){ musikOn=true; }).catch(function(){});
 });
@@ -140,13 +140,21 @@ document.addEventListener('click', function(){
   if(!musikOn){ startMusik(); }
 }, { once: true });
 
-// TOMBOL BUKA - TANPA SANDI
-document.getElementById('btnBuka').addEventListener('click', function(){
-  document.getElementById('cover').classList.add('hidden');
-  document.getElementById('page1').classList.remove('hidden');
-  startMusik();
-  hujan();
-});
+// TOMBOL BUKA + SANDI ZAKIY
+function cekSandi(){
+  var v = document.getElementById('pw').value.toLowerCase().replace(/\s/g, "");
+  if(v === "zakiy" || v === "zaki"){
+    document.getElementById('cover').classList.add('hidden');
+    document.getElementById('page1').classList.remove('hidden');
+    startMusik();
+    hujan();
+  } else {
+    document.getElementById('pesan').innerText = "Sandi salah! Coba lagi ya";
+    document.getElementById('pw').value = "";
+  }
+}
+document.getElementById('btnBuka').addEventListener('click', cekSandi);
+document.getElementById('pw').addEventListener('keypress', function(e){ if(e.key==='Enter'){ cekSandi(); } });
 
 function next(id){
   var cards = document.querySelectorAll('.card');
@@ -155,7 +163,6 @@ function next(id){
   hujan();
   startMusik();
 }
-
 var skor=0;
 function mulaiGame(){
   skor=0; document.getElementById('skor').innerText=skor;
